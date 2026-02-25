@@ -7,9 +7,10 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.asymmetric import ec
 import sqlite3
 from os.path import dirname, join, abspath
-from .pypush_gsa_icloud import icloud_login_mobileme, generate_anisette_headers, reset_headers
+# from .pypush_gsa_icloud import icloud_login_mobileme, generate_anisette_headers, reset_headers
 from tkinter import messagebox
 from FindMyIntegration.generate_key import getKeysDir
+from test import icloud_login_mobileme, generate_anisette_headers, reset_headers
 
 retryFunc = None
 retryCount = 0
@@ -90,11 +91,11 @@ def request_reports(anisette, username='', password='', useSMS=False, hours=24, 
                 if retryCount < 3:
                     reset_headers()
                     retryCount += 1
-                    anisette.terminate()
+                    # anisette.terminate()
                     retryFunc(False)
                     return
                 else:
-                    anisette.terminate()
+                    # anisette.terminate()
                     retryFunc(True)
                     return
             else:
@@ -145,4 +146,5 @@ def request_reports(anisette, username='', password='', useSMS=False, hours=24, 
         print("Error getting reports:")
         raise e
     finally:
-        anisette.terminate()
+        # anisette.terminate()
+        print("Done.")

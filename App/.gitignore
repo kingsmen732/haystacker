@@ -4,3 +4,5 @@ auth.json
 reports.db
 __pycache__
 ~
+reports.db
+.venv   

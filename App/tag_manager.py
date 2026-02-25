@@ -50,7 +50,7 @@ def newKey():
     loadTags()
 
 def delKey(keyName):
-    result = messagebox.askyesno("Delete tag", f"Are you sure you want to delete: {keyName.replace(".keys", "")}")
+    result = messagebox.askyesno("Delete tag", f"Are you sure you want to delete: {keyName.replace('.keys', '')}")
     if result:
         os.remove(os.path.join(getKeysDir(), keyName))
 
@@ -113,7 +113,7 @@ def loadTags():
     except AttributeError:
         raise AttributeError("Failed to capture parent")
 
-anisette = None
+anisette = 'http://127.0.0.1:6969'
 
 def ignoreAnisette():
     global anisette
@@ -136,7 +136,7 @@ def createDatabase():
     conn.commit()
     conn.close()
 
-def getLocations(user='', pswd='', useSMS=False):
+def getLocations(user='', pswd=''):
     """Queries the Apple server to get Tag locations. Writes locations to local database"""
 
     global anisette
@@ -161,11 +161,16 @@ def getLocations(user='', pswd='', useSMS=False):
 
         print("Here's anisette:", anisette)
 
-        t = threading.Timer(1, lambda: threading.Thread(target=request_reports, args=(anisette, user, pswd, useSMS), daemon=True).start())
+        t = threading.Timer(1, lambda: threading.Thread(target=request_reports, args=(anisette, user, pswd), daemon=True).start())
         t.start()
     else:
         print("Bruh wait lol")
+        displayLocations()
+        createDatabase()
+        print("Here's anisette:", anisette)
 
+        t = threading.Timer(1, lambda: threading.Thread(target=request_reports, args=(anisette, user, pswd), daemon=True).start())
+        t.start()
 
 def displayLocations():
     """Grabs Tag location data from local database and displays on the map"""

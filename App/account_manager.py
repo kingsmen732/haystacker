@@ -24,7 +24,7 @@ def loginDialog():
 
     def login():
         if email.get() != "" and pswd.get() != "":
-            getLocations(email.get(), pswd.get(), bool(useSms.get()))
+            getLocations(email.get(), pswd.get())
             popupWindow.destroy()
         else:
             badColor = "wheat1"
